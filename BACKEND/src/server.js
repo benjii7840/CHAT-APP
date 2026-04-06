@@ -1,20 +1,15 @@
 import express from "express";
 import dotenv from "dotenv";
+import authRoutes from "./routes/auth.route.js";
+import messageRoutes from "./routes/message.route.js";
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+app.use("/api/auth", authRoutes);
+app.use("/api/messages", messageRoutes);
 
-app.get("/api/auth/signup", (req, res) => {
-  res.send("Signup API");
-});
-app.get("/api/auth/login", (req, res) => {
-  res.send("Login API");
-});
-app.get("/api/auth/logout", (req, res) => {
-  res.send("Logout API");
-});
+const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
   console.log("server is running on port " + process.env.PORT);
